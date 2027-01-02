@@ -59,7 +59,7 @@ section{padding-block:90px}
 #stage{width:100%;height:clamp(190px,min(40vw,44vh),420px);display:block;touch-action:pan-y;cursor:crosshair}
 .btn,button{border-radius:99px;transition:box-shadow .25s,transform .25s}
 .btn:hover,button:hover{box-shadow:0 0 28px #1ff2c066;transform:translateY(-2px)}
-.band{overflow:hidden;background:var(--accent);color:var(--on-accent);transform:rotate(-2deg) scale(1.03);font:700 clamp(1.2rem,3vw,2rem) var(--display);padding-block:16px;white-space:nowrap}
+.band{overflow:hidden;background:var(--accent);color:var(--on-accent);transform:rotate(-4deg) scale(1.08);margin-block:3.5vw;font:700 clamp(1.2rem,3vw,2rem) var(--display);padding-block:16px;white-space:nowrap}
 .band div{display:inline-block;animation:run 22s linear infinite}
 @keyframes run{to{transform:translateX(-50%)}}
 .card,#chat{background:radial-gradient(420px circle at var(--mx,50%) var(--my,-40%),#1ff2c02e,transparent 60%),var(--surface);border:1px solid var(--line);border-radius:22px}
@@ -80,7 +80,7 @@ ol li::before{font-size:3.2rem;color:transparent;-webkit-text-stroke:1.5px var(-
 html,body{background:#000}
 body{background:transparent}
 #gl{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.hero{min-height:calc(100vh - 70px);min-height:calc(100svh - 70px);align-content:end;padding-block:0 32px;gap:16px}
+.hero{min-height:calc(100vh - var(--nav,66px));min-height:calc(100svh - var(--nav,66px));align-content:center;padding-block:24px;gap:16px}
 .hero h1{font-size:clamp(1.9rem,6vw,4.4rem);max-width:18ch;text-transform:uppercase;letter-spacing:-.02em;text-shadow:0 0 30px #000,0 0 12px #000}
 h1 em{font-style:normal;background:linear-gradient(90deg,#1ff2c0,#7dfff0,#0fbf8f,#1ff2c0) 0/300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:shine 6s linear infinite}
 @keyframes shine{to{background-position:300%}}
@@ -154,17 +154,51 @@ nav strong{font:inherit;color:var(--muted);text-transform:none}
 .big{font-size:clamp(2rem,10vw,6.5rem);line-height:1.5;-webkit-text-stroke:0;color:var(--accent)}#done{margin-top:18px}
 .tg{display:inline-flex;align-items:center;gap:8px;border-color:var(--accent);color:var(--accent)}
 .tg:hover{background:#1ff2c01a}
+.logo{position:absolute;left:18%;top:34px;width:86px;height:86px;background:linear-gradient(135deg,#d8fff6,#1ff2c0,#06554a);box-shadow:0 0 40px #1ff2c066;animation:morph 6s ease-in-out infinite alternate}
+@keyframes morph{0%{border-radius:50%;transform:rotate(0)}50%{border-radius:18px;transform:rotate(90deg)}100%{border-radius:50% 0;transform:rotate(180deg)}}
+.a4 strong{position:absolute;right:14%;top:44px;font:700 3.4rem var(--display);color:var(--accent);text-shadow:0 0 30px #1ff2c088}
+.sw{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:12px}
+.sw i{width:30px;height:30px;border-radius:50%;background:#1ff2c0;animation:hop 2s ease-in-out infinite}
+.sw i:nth-child(2){background:#0aa582;animation-delay:.2s}.sw i:nth-child(3){background:#06554a;animation-delay:.4s}.sw i:nth-child(4){background:#effffb;animation-delay:.6s}
+@keyframes hop{30%{transform:translateY(-14px)}60%{transform:none}}
+.reel{position:absolute;left:0;top:32px;display:flex;width:max-content;animation:run 12s linear infinite}
+.reel i{width:100px;height:126px;margin-right:14px;border-radius:10px;border:1px solid #1ff2c077;background:linear-gradient(#1ff2c0,#06554a) 10px 12px/78px 44px no-repeat,linear-gradient(#effffb,#effffb) 10px 68px/60px 8px no-repeat,linear-gradient(#31564e,#31564e) 10px 84px/78px 6px no-repeat,linear-gradient(#1ff2c0,#1ff2c0) 10px 102px/36px 12px no-repeat,#06201a}
+.reel i:nth-child(even){transform:translateY(16px)}
+.win{position:absolute;left:18%;right:18%;top:24px;bottom:24px;display:grid;gap:10px;align-content:center;padding:14px;border:1px solid var(--accent);border-radius:12px;background:#020d0a;box-shadow:0 0 40px #1ff2c044}
+.win i{height:24px;border-radius:7px;background:linear-gradient(90deg,#1ff2c0,#0aa582) 0/0 100% no-repeat #0d2a24;animation:load 3.6s ease-in-out infinite}
+.win i:nth-child(2){animation-delay:.4s}.win i:nth-child(3){animation-delay:.8s}
+@keyframes load{45%,80%{background-size:100% 100%}}
+@media (prefers-reduced-motion:reduce){.logo,.sw i,.reel,.win i{animation:none}}
+.svc:nth-child(4){animation-delay:-.8s}.svc:nth-child(5){animation-delay:-2.5s}.svc:nth-child(6){animation-delay:-4.2s}
+.svc{display:flex;flex-direction:column;align-items:stretch;gap:10px}
+.svc>.art{flex:none;margin:0}
+.svc>h3,.svc>.price,.svc>ul{margin:0}
+.svc>.btn{margin-top:auto;align-self:flex-start}
+#bar{position:fixed;left:0;top:0;width:100%;height:3px;z-index:20;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0aa582,#1ff2c0,#effffb);box-shadow:0 0 14px #1ff2c0}
+h2{background:linear-gradient(100deg,#effffb 35%,#1ff2c0 50%,#effffb 65%) 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px #1ff2c044);animation:sheen 7s linear infinite}
+@keyframes sheen{from{background-position:100% 0}to{background-position:-50% 0}}
+.hero>*{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero>:nth-child(2){animation-delay:.12s}.hero>:nth-child(3){animation-delay:.24s}.hero>:nth-child(4){animation-delay:.36s}.hero>:nth-child(5){animation-delay:.48s}
+@keyframes rise{from{opacity:0;translate:0 34px;filter:blur(10px)}}
+.btn.primary,button.primary{position:relative;overflow:hidden}
+.btn.primary::after,button.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffb0 50%,transparent 65%);translate:-110% 0;animation:glint 3.5s ease-in-out infinite}
+@keyframes glint{55%,100%{translate:110% 0}}
+.svc:hover,.work:hover,details:hover{box-shadow:0 18px 60px #1ff2c033}
+.rv{opacity:0;translate:0 44px;scale:.96}
+.rv,.rv.in{transition:opacity .8s var(--d,0s),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.rv.in{opacity:1;translate:none;scale:1}
+@media (prefers-reduced-motion:reduce){h2,.hero>*,.btn.primary::after,button.primary::after{animation:none}.btn.primary::after,button.primary::after{display:none}}
 </style>
 
 </head>
 <body>
-<nav aria-label="Разделы"><strong>foxynesss</strong><div><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#process">Этапы</a><a href="#brief">Бриф</a></div></nav>
+<nav aria-label="Разделы"><strong>foxynesss</strong><div><a href="#services">Услуги</a><a href="#work">Работы</a><a href="#about">Обо мне</a><a href="#process">Этапы</a><a href="#brief">Бриф</a></div></nav>
 <div class="wrap">
 
 <header class="hero">
 <p class="kicker">Веб-дизайнер · сайты и интерфейсы</p>
-<h1>Сайты, от которых <em>не оторваться</em></h1>
-<p class="muted">Делаю лендинги, сайты и интерфейсы приложений: понятные, быстрые и с характером. Помогаю пройти путь от идеи до готового макета.</p>
+<h1>Красивый дизайн, <em>который работает</em></h1>
+<p class="muted">Делаю лендинги, сайты и интерфейсы приложений, которые запоминаются и ведут посетителя прямо к заявке. Помогаю пройти путь от идеи до готового макета.</p>
 <div class="row"><a class="btn primary" href="#brief">Начать проект</a><a class="btn" href="#work">Смотреть работы</a></div>
 <span class="muted hint">Листайте вниз ↓</span>
 </header>
@@ -175,15 +209,20 @@ nav strong{font:inherit;color:var(--muted);text-transform:none}
 <section id="services" style="border:0">
 <h2>Услуги и цены</h2>
 <div class="row" style="margin-bottom:20px"><button data-cur="rub" aria-pressed="true">₽</button><button data-cur="usd" aria-pressed="false">$</button><span class="muted">Точную стоимость назову после брифа</span></div>
-<div class="grid"><article class="card svc"><div class="art a1" aria-hidden="true"><div class="page"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="num">01</span><h3>Лендинг</h3><div class="price" data-rub="от 30 000 ₽" data-usd="от $350">от 30 000 ₽</div><ul><li>Структура и стиль</li><li>Десктоп и мобильная версия</li></ul><a class="btn" href="#brief">Хочу такой</a></article><article class="card svc"><div class="art a2" aria-hidden="true"><b></b><b></b><b></b></div><span class="num">02</span><h3>Многостраничный сайт</h3><div class="price" data-rub="от 60 000 ₽" data-usd="от $700">от 60 000 ₽</div><ul><li>До 5 страниц</li><li>UI-кит</li></ul><a class="btn" href="#brief">Хочу такой</a></article><article class="card svc"><div class="art a3" aria-hidden="true"><div class="phone"><u></u><u></u><u></u><u></u><u></u></div></div><span class="num">03</span><h3>Интерфейс приложения</h3><div class="price" data-rub="от 80 000 ₽" data-usd="от $950">от 80 000 ₽</div><ul><li>Сценарии пользователя</li><li>Кликабельный прототип</li></ul><a class="btn" href="#brief">Хочу такой</a></article></div>
+<div class="grid"><article class="card svc"><div class="art a1" aria-hidden="true"><div class="page"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="num">01</span><h3>Лендинг</h3><div class="price" data-rub="от 5 000 ₽" data-usd="от $60">от 5 000 ₽</div><ul><li>Структура и стиль</li><li>Десктоп и мобильная версия</li></ul><a class="btn" href="#brief">Обсудить</a></article><article class="card svc"><div class="art a2" aria-hidden="true"><b></b><b></b><b></b></div><span class="num">02</span><h3>Многостраничный сайт</h3><div class="price" data-rub="от 7 000 ₽" data-usd="от $85">от 7 000 ₽</div><ul><li>Удобная навигация между разделами</li><li>UI-кит</li></ul><a class="btn" href="#brief">Обсудить</a></article><article class="card svc"><div class="art a3" aria-hidden="true"><div class="phone"><u></u><u></u><u></u><u></u><u></u></div></div><span class="num">03</span><h3>Интерфейс приложения</h3><div class="price" data-rub="от 5 000 ₽" data-usd="от $60">от 5 000 ₽</div><ul><li>Сценарии пользователя</li><li>Кликабельный прототип</li></ul><a class="btn" href="#brief">Обсудить</a></article><article class="card svc"><div class="art a4" aria-hidden="true"><div class="logo"></div><strong>Aa</strong><div class="sw"><i></i><i></i><i></i><i></i></div></div><span class="num">04</span><h3>Брендирование</h3><div class="price" data-rub="от 5 000 ₽" data-usd="от $60">от 5 000 ₽</div><ul><li>Логотип, цвета и шрифты</li><li>Единый стиль для сайта и соцсетей</li></ul><a class="btn" href="#brief">Обсудить</a></article><article class="card svc"><div class="art a5" aria-hidden="true"><div class="reel"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div><span class="num">05</span><h3>Проект под ключ</h3><div class="price" data-rub="от 10 000 ₽" data-usd="от $120">от 10 000 ₽</div><ul><li>Создам проект с нуля под вашу задачу</li><li>От идеи до готового макета</li></ul><a class="btn" href="#brief">Обсудить</a></article><article class="card svc"><div class="art a6" aria-hidden="true"><div class="win"><i></i><i></i><i></i></div></div><span class="num">06</span><h3>Другие задачи</h3><div class="price" data-rub="от 2 000 ₽" data-usd="от $25">от 2 000 ₽</div><ul><li>Баннеры, презентации, оформление соцсетей</li><li>Расскажите идею, и я предложу решение</li></ul><a class="btn" href="#brief">Обсудить</a></article></div>
 </section>
 
 <section id="work">
 <h2>Работы</h2>
-<div class="stack"><article class="work w1" style="--n:1"><div class="info"><span class="num">01</span><h3>Проект 1</h3><p>Лендинг для кофейни: меню, адрес и заказ навынос на одном экране.</p><span class="tag">Концепт</span></div>
-<div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><div class="h"></div><div class="l"></div><div class="l s"></div><div class="pill"></div><div class="orb"></div><div class="tiles"><i></i><i></i><i></i></div></div></div></article><article class="work w2" style="--n:2"><div class="info"><span class="num">02</span><h3>Проект 2</h3><p>Интернет-магазин свечей: удобный каталог и короткий путь до оплаты.</p><span class="tag">Концепт</span></div>
-<div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><div class="h"></div><div class="l"></div><div class="l s"></div><div class="pill"></div><div class="orb"></div><div class="tiles"><i></i><i></i><i></i></div></div></div></article><article class="work w3" style="--n:3"><div class="info"><span class="num">03</span><h3>Проект 3</h3><p>Приложение для тренировок: расписание, прогресс и запись в пару касаний.</p><span class="tag">Концепт</span></div>
+<div class="stack"><article class="work w1" style="--n:1"><div class="info"><span class="num">01</span><h3>Проект 1</h3></div>
+<div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><div class="h"></div><div class="l"></div><div class="l s"></div><div class="pill"></div><div class="orb"></div><div class="tiles"><i></i><i></i><i></i></div></div></div></article><article class="work w2" style="--n:2"><div class="info"><span class="num">02</span><h3>Проект 2</h3></div>
+<div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><div class="h"></div><div class="l"></div><div class="l s"></div><div class="pill"></div><div class="orb"></div><div class="tiles"><i></i><i></i><i></i></div></div></div></article><article class="work w3" style="--n:3"><div class="info"><span class="num">03</span><h3>Проект 3</h3></div>
 <div class="browser" aria-hidden="true"><div class="bar"><i></i><i></i><i></i></div><div class="screen"><div class="h"></div><div class="l"></div><div class="l s"></div><div class="pill"></div><div class="orb"></div><div class="tiles"><i></i><i></i><i></i></div></div></div></article></div>
+</section>
+
+<section id="about">
+<h2>Обо мне</h2>
+<p class="muted">Здесь скоро будет рассказ обо мне: кто я, чем занимаюсь и как работаю.</p>
 </section>
 
 <section id="process">
@@ -198,9 +237,8 @@ nav strong{font:inherit;color:var(--muted);text-transform:none}
 
 <section id="faq">
 <h2>Вопросы</h2>
-<details><summary>Сколько правок входит?</summary><p>Две итерации правок на каждом этапе. Дополнительные обсуждаем отдельно.</p></details>
+<details><summary>Сколько времени займёт проект?</summary><p>От 3 дней: столько нужно, чтобы идея превратилась в первый готовый результат. Точный срок зависит от объёма, и я назову его до старта.</p></details>
 <details><summary>Как проходит оплата?</summary><p>50% до начала работы и 50% после сдачи.</p></details>
-<details><summary>Какие сроки?</summary><p>Лендинг занимает 1–2 недели, многостраничный сайт и приложение — от 3 недель.</p></details>
 </section>
 
 <section id="brief">
@@ -283,7 +321,7 @@ gl.uniform1f(U.mx_,f);gl.uniform1f(U.time,calm?0:time);gl.uniform1f(U.scale,lerp
 gl.uniform1f(U.asp,asp);gl.uniform1f(U.dpr,dpr*(small?.8:1));
 gl.uniform1f(U.age,calm?99:(ms-born)/1000);gl.uniform1f(U.boom,boom);
 gl.uniform1f(U.alpha,.34);
-gl.uniform2f(U.mouse,mx,my);gl.uniform2f(U.off,lerp(side[i],side[i+1],f),.42*hero);
+gl.uniform2f(U.mouse,mx,my);gl.uniform2f(U.off,lerp(side[i],side[i+1],f),.22*hero);
 gl.uniform2f(U.rot,turn,ry);
 gl.drawArrays(gl.POINTS,0,N);
 if(!calm)requestAnimationFrame(frame)}
@@ -327,6 +365,16 @@ new ResizeObserver(fill).observe(steps);
 addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
 </script>
 <script>new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',document.querySelector('nav').offsetHeight+'px')).observe(document.querySelector('nav'))</script>
+<script>
+{const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
+const prog=()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
+addEventListener('scroll',prog,{passive:true});prog();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
+const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target;t.style.setProperty('--d',i*.12+'s');t.classList.add('in');io.unobserve(t);
+setTimeout(()=>t.classList.remove('rv','in'),1000+i*120)}),{threshold:.12});
+document.querySelectorAll('h2,.svc,.work,#about p,#steps li>div,details,#chat').forEach(t=>{t.classList.add('rv');io.observe(t)})}}
+</script>
+
 
 </body>
 </html>
