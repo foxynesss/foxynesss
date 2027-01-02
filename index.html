@@ -183,6 +183,10 @@ details[open] p{animation:answer .45s ease both}
 nav a.nav-tg{color:var(--accent)}
 #send{display:inline-flex;align-items:center;gap:8px}
 #send svg{flex:none}
+@media (max-width:480px){nav{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:2px;row-gap:0!important}}
+@media (max-width:359px){nav a[href="#about"],nav a[href="#process"]{display:none!important}}
+#chat{grid-template-columns:minmax(0,1fr)}
+@media (max-width:700px),(pointer:coarse){nav div{gap:0 14px}nav a{display:inline-flex;align-items:center;min-height:44px}.btn,button,input,summary{min-height:44px}.btn,button{display:inline-flex;align-items:center;justify-content:center}section{padding-block:56px}#form button{flex:none;padding-inline:16px}#done .btn,#done button,footer .btn{width:100%}}
 @media (max-width:480px){nav{row-gap:6px}nav div{gap:14px;font-size:14px}}
 </style>
 
@@ -342,6 +346,7 @@ if(answers.length<Q.length){say(Q[answers.length]);$('answer').focus({preventScr
 $('again').onclick=start;
 function finish(){$('send').href='https://t.me/foxynesss?text='+encodeURIComponent(brief());
 say('Готово. Нажмите «Отправить в Telegram»: текст подставится в чат, останется его отправить.');$('form').hidden=true;$('done').hidden=false}
+if(matchMedia('(pointer:coarse)').matches)document.querySelectorAll('a[href^="https://t.me/"]').forEach(a=>a.removeAttribute('target'));
 start();
 document.querySelectorAll('.svc .btn').forEach(b=>b.onclick=e=>{
 e.preventDefault();setTimeout(()=>scrollTo({top:document.documentElement.scrollHeight}));
