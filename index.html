@@ -174,20 +174,6 @@ nav strong{font:inherit;color:var(--muted);text-transform:none}
 .svc>.art{flex:none;margin:0}
 .svc>h3,.svc>.price,.svc>ul{margin:0}
 .svc>.btn{margin-top:auto;align-self:flex-start}
-#bar{position:fixed;left:0;top:0;width:100%;height:3px;z-index:20;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#0aa582,#1ff2c0,#effffb);box-shadow:0 0 14px #1ff2c0}
-h2{background:linear-gradient(100deg,#effffb 35%,#1ff2c0 50%,#effffb 65%) 0/300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 18px #1ff2c044);animation:sheen 7s linear infinite}
-@keyframes sheen{from{background-position:100% 0}to{background-position:-50% 0}}
-.hero>*{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
-.hero>:nth-child(2){animation-delay:.12s}.hero>:nth-child(3){animation-delay:.24s}.hero>:nth-child(4){animation-delay:.36s}.hero>:nth-child(5){animation-delay:.48s}
-@keyframes rise{from{opacity:0;translate:0 34px;filter:blur(10px)}}
-.btn.primary,button.primary{position:relative;overflow:hidden}
-.btn.primary::after,button.primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,#ffffffb0 50%,transparent 65%);translate:-110% 0;animation:glint 3.5s ease-in-out infinite}
-@keyframes glint{55%,100%{translate:110% 0}}
-.svc:hover,.work:hover,details:hover{box-shadow:0 18px 60px #1ff2c033}
-.rv{opacity:0;translate:0 44px;scale:.96}
-.rv,.rv.in{transition:opacity .8s var(--d,0s),translate .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),scale .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
-.rv.in{opacity:1;translate:none;scale:1}
-@media (prefers-reduced-motion:reduce){h2,.hero>*,.btn.primary::after,button.primary::after{animation:none}.btn.primary::after,button.primary::after{display:none}}
 </style>
 
 </head>
@@ -365,16 +351,6 @@ new ResizeObserver(fill).observe(steps);
 addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);fill();
 </script>
 <script>new ResizeObserver(()=>document.documentElement.style.setProperty('--nav',document.querySelector('nav').offsetHeight+'px')).observe(document.querySelector('nav'))</script>
-<script>
-{const bar=document.createElement('div');bar.id='bar';document.body.append(bar);
-const prog=()=>bar.style.transform=`scaleX(${scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`;
-addEventListener('scroll',prog,{passive:true});prog();
-if(!matchMedia('(prefers-reduced-motion:reduce)').matches&&'IntersectionObserver' in window){
-const io=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach((e,i)=>{const t=e.target;t.style.setProperty('--d',i*.12+'s');t.classList.add('in');io.unobserve(t);
-setTimeout(()=>t.classList.remove('rv','in'),1000+i*120)}),{threshold:.12});
-document.querySelectorAll('h2,.svc,.work,#about p,#steps li>div,details,#chat').forEach(t=>{t.classList.add('rv');io.observe(t)})}}
-</script>
-
 
 </body>
 </html>
