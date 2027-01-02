@@ -183,11 +183,15 @@ details[open] p{animation:answer .45s ease both}
 nav a.nav-tg{color:var(--accent)}
 #send{display:inline-flex;align-items:center;gap:8px}
 #send svg{flex:none}
-@media (max-width:480px){nav{padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:2px;row-gap:0!important}}
-@media (max-width:359px){nav a[href="#about"],nav a[href="#process"]{display:none!important}}
 #chat{grid-template-columns:minmax(0,1fr)}
+.btn,button,input,summary,nav a{box-sizing:border-box}
 @media (max-width:700px),(pointer:coarse){nav div{gap:0 14px}nav a{display:inline-flex;align-items:center;min-height:44px}.btn,button,input,summary{min-height:44px}.btn,button{display:inline-flex;align-items:center;justify-content:center}section{padding-block:56px}#form button{flex:none;padding-inline:16px}#done .btn,#done button,footer .btn{width:100%}}
-@media (max-width:480px){nav{row-gap:6px}nav div{gap:14px;font-size:14px}}
+@media (max-width:600px){
+nav{flex-wrap:nowrap;padding-top:calc(8px + env(safe-area-inset-top,0px));padding-bottom:8px}
+nav a:not(.nav-tg){display:none}
+nav a.nav-tg{min-height:36px;padding:0 16px;border:1px solid var(--accent);border-radius:99px;font-size:14px}
+.hero h1{font-size:6.2vw;max-width:none;line-height:1.35}
+}
 </style>
 
 </head>
